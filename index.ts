@@ -4,15 +4,15 @@ import { TavilySearch } from "@langchain/tavily";
 import { ToolMessage } from "@langchain/core/messages";
 import readline from "node:readline/promises";
 
-const checkPointer = new MemorySaver();
-
+// !. Initialize components
+const checkPointer = new MemorySaver(); // presists conversation history accross invocations
 
 const webSearchTool = new TavilySearch({
   maxResults: 3,
   topic: "general",
-});
+}); // custom tool
 
-const tools = [webSearchTool];
+const tools = [webSearchTool]; // contain all the tools
 
 /**
  * 1. Define node functions
